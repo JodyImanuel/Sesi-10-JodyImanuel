@@ -1,0 +1,119 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-08-11T13:09:58.512Z",
+    "end": "2025-08-11T13:10:24.614Z",
+    "duration": 26102,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "733b17b5-f21a-4590-9780-5c545f30d040",
+      "title": "",
+      "fullFile": "C:\\Users\\User\\Downloads\\MB-QA-Jody Imanuel\\WEBUIAutomation\\Test\\Sesi9.js",
+      "file": "\\Test\\Sesi9.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "e252b34c-e7f8-4640-9c4d-64e6a10066e5",
+          "title": "WEB Automation Fundamental",
+          "fullFile": "C:\\Users\\User\\Downloads\\MB-QA-Jody Imanuel\\WEBUIAutomation\\Test\\Sesi9.js",
+          "file": "\\Test\\Sesi9.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook: Filter dari Z to A in \"WEB Automation Fundamental\"",
+              "fullTitle": "WEB Automation Fundamental \"before all\" hook: Filter dari Z to A in \"WEB Automation Fundamental\"",
+              "timedOut": false,
+              "duration": 13382,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "options = new chrome.Options()\noptions.addArguments('--incognito')\ndriver = await new Builder().forBrowser('chrome').build()\nawait driver.get('https://www.saucedemo.com/')\nlet inputUsername = await driver.findElement(By.css('[data-test=\"username\"]'))\nlet inputPassword = await driver.findElement(By.xpath('//*[@data-test=\"password\"]'))\nlet buttonLogin = await driver.findElement(By.className('submit-button btn_action'))\nawait inputUsername.sendKeys('standard_user')\nawait inputPassword.sendKeys('secret_sauce')\nawait buttonLogin.click()\nlet filterDropdown = await driver.findElement(By.className('product_sort_container'));\nawait filterDropdown.findElement(By.xpath(\"//option[text()='Name (Z to A)']\")).click();\n// Assertion\nlet textAppLogo = await driver.findElement(By.className('app_logo'));\nlet logoText = await textAppLogo.getText();\nassert.strictEqual(logoText,'Swag Labs')\nawait driver.sleep(10000)\n\nawait driver.quit()",
+              "err": {},
+              "uuid": "b902276e-22c2-4776-889a-aceba11d8adb",
+              "parentUUID": "e252b34c-e7f8-4640-9c4d-64e6a10066e5",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Login sukses dan dapat menampilkan Dashboard",
+              "fullTitle": "WEB Automation Fundamental Login sukses dan dapat menampilkan Dashboard",
+              "timedOut": false,
+              "duration": 12705,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "options = new chrome.Options()\noptions.addArguments('--incognito')\ndriver = await new Builder().forBrowser('chrome').build()\nawait driver.get('https://www.saucedemo.com/')\nlet inputUsername = await driver.findElement(By.css('[data-test=\"username\"]'))\nlet inputPassword = await driver.findElement(By.xpath('//*[@data-test=\"password\"]'))\nlet buttonLogin = await driver.findElement(By.className('submit-button btn_action'))\nawait inputUsername.sendKeys('standard_user')\nawait inputPassword.sendKeys('secret_sauce')\nawait buttonLogin.click()\n// Assertion\nlet textAppLogo = await driver.findElement(By.className('app_logo'));\nlet logoText = await textAppLogo.getText();\nassert.strictEqual(logoText,'Swag Labs')\nawait driver.sleep(10000)\nawait driver.quit()",
+              "err": {},
+              "uuid": "c6dba2d0-daf4-4641-b0be-b3739efcaa50",
+              "parentUUID": "e252b34c-e7f8-4640-9c4d-64e6a10066e5",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "c6dba2d0-daf4-4641-b0be-b3739efcaa50"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 12705,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 60000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.2.0"
+    }
+  }
+}
